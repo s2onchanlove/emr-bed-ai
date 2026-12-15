@@ -792,7 +792,7 @@ def run_bed_optimization(df_queue, cap_intensive, cap_general, cap_fast):
 def fit_all_los_models(X_tr, y_tr, X_va, y_va, X_te, y_te, g_te, epochs, use_es, p_star_val):
     models = {
         "1. Logistic (L2) ★채택": LogisticRegression(max_iter=500).fit(X_tr, y_tr),
-        "2. Lasso (L1)": LogisticRegression(penalty="l1", solver="liblinear", max_iter=500).fit(X_tr, y_tr),
+        "2. Lasso (L1)": LogisticRegression(C=0.1, max_iter=500).fit(X_tr, y_tr),
         "3. Random Forest": RandomForestClassifier(n_estimators=200, max_depth=8, random_state=42).fit(X_tr, y_tr),
         "4. Gradient Boosting": HistGradientBoostingClassifier(max_depth=4, random_state=42).fit(X_tr, y_tr),
     }
